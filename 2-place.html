@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ella &amp; Jon &mdash; Our Special Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF4EB; --burgundy:#96041B; --orange:#FD7B03;
+  --pill-pink:#FAB9CF; --pill-yellow:#FBD46F; --pill-purple:#E3C2F1;
+  --ink:#2a2a24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.45;}
+.page{position:relative;max-width:520px;margin:18px auto;padding:118px 40px 130px;}
+.fr{position:absolute;pointer-events:none;z-index:0}
+.fr svg{width:100%;height:100%;display:block}
+.fr-t{top:8px;left:14px;right:14px;height:26px}
+.fr-b{bottom:8px;left:14px;right:14px;height:26px}
+.fr-l{top:14px;bottom:14px;left:8px;width:26px}
+.fr-r{top:14px;bottom:14px;right:8px;width:26px}
+.corner{position:absolute;z-index:1;pointer-events:none}
+.c-tl{top:-10px;left:-10px;width:26%;}
+.c-br{bottom:0;right:0;width:46%;}
+.c-bl{bottom:0;left:0;width:26%;}
+.inner{position:relative;z-index:2}
+h1.script{font-family:'Oleo Script',cursive;font-weight:700;color:var(--burgundy);font-size:48px;line-height:1.1;text-align:center;margin:0 0 6px;padding-left:20%;}
+.smallcaps{font-weight:700;letter-spacing:.18em;padding-left:10%;text-transform:uppercase;color:var(--burgundy);font-size:14px;text-align:center;}
+.divider{display:block;margin:10px auto 4px;width:240px;max-width:70%}
+.intro{font-style:italic;font-weight:600;color:var(--burgundy);text-align:center;font-size:19px;margin:10px 0 0;padding-left:12%;}
+.for{margin:22px 0 4px;text-align:center;}
+.for .smallcaps{font-size:12px}
+.for .who{font-family:'Oleo Script',cursive;font-weight:700;color:var(--burgundy);font-size:34px;line-height:1.15;}
+.when{margin-top:6px;text-align:center;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy);font-size:13px;}
+hr.rule{border:none;border-top:1.5px solid var(--burgundy);opacity:.55;margin:18px 0;}
+.q{margin:20px 0 6px;}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.qhead svg{flex:0 0 auto}
+.pill{display:inline-block;border-radius:999px;padding:5px 16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);font-size:14px;}
+.pink{background:var(--pill-pink)} .yellow{background:var(--pill-yellow)} .purple{background:var(--pill-purple)}
+.opts{display:flex;flex-direction:column;gap:2px;margin-left:6px;}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.opt:active{background:rgba(150,4,27,.06)}
+.box{flex:0 0 auto;width:19px;height:19px;margin-top:2px;border:2px solid var(--burgundy);border-radius:4px;background:#fff8f1;position:relative;transition:background .12s;}
+.opt.sel .box{background:var(--burgundy);}
+.opt.sel .box::after{content:'';position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--cream);border-width:0 2.5px 2.5px 0;transform:rotate(42deg);}
+.opt .lbl{flex:1}
+.diet-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-left:6px;}
+.otherline{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:8px;margin:4px 6px 0;}
+.otherline input{flex:1;min-width:0;}
+.otherline .dots{flex:1;border-bottom:1.5px solid var(--burgundy);opacity:.9;height:26px;}
+input[type=text],textarea{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;color:var(--ink);background:transparent;border:none;outline:none;width:100%;}
+input[type=text]{border-bottom:1.5px solid var(--burgundy);padding:2px 4px;}
+textarea{resize:none;min-height:96px;line-height:32px;padding:0 4px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,rgba(150,4,27,.65) 30px,rgba(150,4,27,.65) 31.5px);background-attachment:local;}
+.confirm-wrap{text-align:center;margin:26px 0 6px;}
+.confirm{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:17px;color:var(--burgundy);background:var(--pill-pink);border:none;border-radius:999px;padding:14px 44px;cursor:pointer;box-shadow:0 2px 0 rgba(150,4,27,.25);}
+.confirm:active{transform:translateY(1px);box-shadow:none;}
+.note{color:var(--burgundy);font-style:italic;text-align:center;min-height:24px;margin-top:8px;font-weight:600;}
+.info{margin-top:8px;}
+.info .row{display:flex;gap:14px;align-items:flex-start;margin:14px 0;}
+.info .ic{flex:0 0 34px;text-align:center;padding-top:2px}
+.info .txt{flex:1;font-size:18px;line-height:1.35}
+.info .txt b{font-weight:700}
+.rsvp-by{margin:26px auto 8px;text-align:center;}
+.rsvp-by .pill{font-size:15px;padding:10px 26px;line-height:1.5}
+.rsvp-by .pill .big{font-size:19px;letter-spacing:.2em}
+/* thank-you */
+#thanks{display:none;text-align:center;padding:40px 0 20px;}
+#thanks .script{font-family:'Oleo Script',cursive;font-weight:700;color:var(--burgundy);font-size:56px;line-height:1.1;}
+#thanks p{font-style:italic;font-weight:600;color:var(--burgundy);font-size:21px;margin:14px 0;}
+@media (max-width:420px){
+  .page{padding:56px 26px 110px;margin:8px auto;}
+  h1.script{font-size:44px}
+  .diet-grid{grid-template-columns:1fr;}
+}
+
+.place-intro{text-align:center;font-size:19.5px;line-height:1.5;margin:16px 2% 0;color:var(--ink)}
+.tag{display:inline-block;background:var(--pill-pink);border-radius:999px;padding:8px 22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);font-size:13.5px;text-align:center;line-height:1.7}
+.tagwrap{text-align:center;margin:14px 0 0;position:relative}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.sec{border-radius:16px;padding:14px 16px 15px;position:relative}
+.sec.pale-pink{background:#FCE3EE}
+.sec.pale-yellow{background:#FDF0CF}
+.sec.pale-purple{background:#F2E4F9}
+.sec .qhead{margin-bottom:6px}
+.sec .txt{font-size:17.5px;line-height:1.4}
+.hearts{list-style:none}
+.hearts li{position:relative;padding-left:22px;margin-bottom:5px;font-size:17.5px;line-height:1.35}
+.hearts li::before{content:'';position:absolute;left:2px;top:6px;width:10px;height:9px;background:var(--burgundy);clip-path:path('M5 9 C2 6 0 4.5 0 2.8 C0 1.2 1.2 0 2.8 0 C3.9 0 4.7 0.6 5 1.4 C5.3 0.6 6.1 0 7.2 0 C8.8 0 10 1.2 10 2.8 C10 4.5 8 6 5 9 Z')}
+.highlight{background:var(--pill-yellow);border-radius:4px;padding:0 6px;font-weight:700;letter-spacing:.06em}
+.closing{margin:24px 0 8px;text-align:center;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);font-size:15px;line-height:1.9}
+.gorsvp{text-align:center;margin:20px 0 4px}
+@media (max-width:640px){.sections{grid-template-columns:1fr}}
+@media (min-width:641px){
+  .page{max-width:860px;padding-left:56px;padding-right:56px;padding-bottom:180px}
+  .c-br{width:30%}
+  .c-bl{width:17%}
+  .place-intro{max-width:640px;margin-left:auto;margin-right:auto}
+}
+.chev{color:#FC639C;font-weight:700;letter-spacing:-2px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="fr fr-t"><svg viewBox="0 0 1000 34" preserveAspectRatio="none"><path d="M 0,17.0 L 10,21.3 L 20,24.2 L 30,24.9 L 40,23.2 L 50,19.5 L 60,15.0 L 70,11.2 L 80,9.1 L 90,9.6 L 100,12.3 L 110,16.5 L 120,20.9 L 130,24.0 L 140,25.0 L 150,23.5 L 160,19.9 L 170,15.5 L 180,11.5 L 190,9.3 L 200,9.4 L 210,11.9 L 220,16.0 L 230,20.4 L 240,23.8 L 250,25.0 L 260,23.8 L 270,20.4 L 280,16.0 L 290,11.9 L 300,9.4 L 310,9.3 L 320,11.5 L 330,15.5 L 340,19.9 L 350,23.5 L 360,25.0 L 370,24.0 L 380,20.9 L 390,16.5 L 400,12.3 L 410,9.6 L 420,9.1 L 430,11.2 L 440,15.0 L 450,19.5 L 460,23.2 L 470,24.9 L 480,24.2 L 490,21.3 L 500,17.0 L 510,12.7 L 520,9.8 L 530,9.1 L 540,10.8 L 550,14.5 L 560,19.0 L 570,22.8 L 580,24.9 L 590,24.4 L 600,21.7 L 610,17.5 L 620,13.1 L 630,10.0 L 640,9.0 L 650,10.5 L 660,14.1 L 670,18.5 L 680,22.5 L 690,24.7 L 700,24.6 L 710,22.1 L 720,18.0 L 730,13.6 L 740,10.2 L 750,9.0 L 760,10.2 L 770,13.6 L 780,18.0 L 790,22.1 L 800,24.6 L 810,24.7 L 820,22.5 L 830,18.5 L 840,14.1 L 850,10.5 L 860,9.0 L 870,10.0 L 880,13.1 L 890,17.5 L 900,21.7 L 910,24.4 L 920,24.9 L 930,22.8 L 940,19.0 L 950,14.5 L 960,10.8 L 970,9.1 L 980,9.8 L 990,12.7 L 1000,17.0" fill="none" stroke="#FD7B03" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></div>
+  <img class="corner c-tl" src="cluster-tl.png" alt="">
+  <img class="corner c-br" src="flower-br.png" alt="">
+  <img class="corner c-bl" src="flower-bl.png" alt="">
+  <div class="inner">
+    <div class="smallcaps" style="padding-left:8%">A little about</div>
+    <h1 class="script" style="font-size:46px">Our Special Place</h1>
+    <img class="divider" src="heart-divider.png" alt="">
+    <div class="tagwrap"><span class="tag">Not your average wedding venue,<br>but somewhere close to our hearts.</span></div>
+    <p class="place-intro">Nestled amongst the rolling hills, winding valleys and Australian bushland just outside Mudgee is a little piece of paradise that holds a very special place in our hearts. It&rsquo;s where we&rsquo;ve spent time exploring, four-wheel driving, sitting around campfires and making memories with the people we love. When it came to our wedding, we wanted a place that truly reflects who we are &mdash; relaxed, meaningful and surrounded by nature.</p>
+    <div class="sections">
+      <div class="sec pale-yellow">
+        <div class="qhead">
+          <svg width="30" height="28" viewBox="0 0 32 30" fill="none" stroke="#96041B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 V12 C4 10 5 9 7 9 H20 L26 14 V18"/><path d="M2 18 H30 V21 H27"/><path d="M23 21 H13"/><path d="M9 21 H2"/><circle cx="11" cy="22" r="3"/><circle cx="25" cy="22" r="3"/><path d="M9 9 L12 14 H4"/></svg>
+          <span class="pill yellow">The adventure getting there</span>
+        </div>
+        <div class="txt">Our wedding will take place on a remote private property, accessed via Grattai Creek Road. The property track is approximately 45 minutes and includes unsealed roads, rocky and uneven sections, rolling hills and two river crossings. A suitable 4WD is strongly preferred.</div>
+      </div>
+      <div class="sec pale-pink">
+        <div class="qhead">
+          <svg width="30" height="28" viewBox="0 0 30 30" fill="none" stroke="#96041B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 L11 9 L16 16 L20 10 L27 22 Z"/><circle cx="22" cy="5" r="2.5"/></svg>
+          <span class="pill pink">What to expect</span>
+        </div>
+        <ul class="hearts">
+          <li>Breathtaking views of the surrounding mountains and valleys.</li>
+          <li>A relaxed, outdoor celebration in the bush.</li>
+          <li>Uneven natural ground &ndash; comfortable and practical footwear is encouraged.</li>
+          <li>A remote setting with limited facilities.</li>
+          <li>Optional on-site camping.</li>
+          <li>Good food, drinks, laughter and plenty of time together!</li>
+        </ul>
+      </div>
+      <div class="sec pale-purple">
+        <div class="qhead">
+          <svg width="30" height="28" viewBox="0 0 30 30" fill="none" stroke="#96041B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="24" height="14" rx="3"/><path d="M3 13 H27"/><circle cx="9" cy="22" r="2.5"/><circle cx="21" cy="22" r="2.5"/><path d="M11.5 22 H18.5"/></svg>
+          <span class="pill purple">Transport &amp; access</span>
+        </div>
+        <div class="txt">For guests without a suitable vehicle, we will coordinate transport and convoy arrangements closer to the wedding. Please let us know on your RSVP if you&rsquo;ll need a lift or assistance with access.</div>
+      </div>
+      <div class="sec pale-yellow">
+        <div class="qhead">
+          <svg width="30" height="28" viewBox="0 0 30 30" fill="none" stroke="#96041B" stroke-width="2" stroke-linecap="round"><path d="M8 18 C5 18 3 16 3 13.5 C3 11 5 9 8 9 C9 5.5 12 3.5 15 3.5 C18.5 3.5 21.5 6 22 9.5 C24.5 10 26.5 12 26.5 14.5 C26.5 17 24.5 18.5 22 18.5 H8"/><path d="M9 22 L8 25 M14 22 L13 25 M19 22 L18 25"/></svg>
+          <span class="pill yellow">Wet weather plan</span>
+        </div>
+        <div class="txt">If the weather or track conditions make access unsuitable, we&rsquo;ll celebrate at the Grattai Women&rsquo;s Association Hall, and will communicate any changes with plenty of notice.</div>
+      </div>
+      <div class="sec pale-pink">
+        <div class="qhead">
+          <svg width="30" height="28" viewBox="0 0 30 30" fill="none" stroke="#96041B" stroke-width="2" stroke-linecap="round"><path d="M4 18 C7 14 11 12 15 12 C19 12 23 14 26 18"/><path d="M15 12 V8"/><circle cx="15" cy="12" r="4"/><path d="M2 22 H28"/></svg>
+          <span class="pill pink">Departure plan</span>
+        </div>
+        <div class="txt">To keep everyone safe, we kindly ask non-camping guests to plan to depart before dark and please arrange a designated sober driver.</div>
+      </div>
+      <div class="sec pale-purple">
+        <div class="qhead">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#96041B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 25 C8 19 4 15 4 10.5 C4 7.5 6.5 5 9.5 5 C12 5 14 6.5 15 8 C16 6.5 18 5 20.5 5 C23.5 5 26 7.5 26 10.5 C26 15 22 19 15 25 Z"/></svg>
+          <span class="pill purple">Important note</span>
+        </div>
+        <div class="txt" style="text-align:center;margin-bottom:6px"><span class="highlight">This is not a hunting weekend.</span></div>
+        <div class="txt" style="text-align:center">Please leave firearms, hunting equipment and related activities at home.</div>
+      </div>
+    </div>
+    <img class="divider" src="heart-divider.png" alt="" style="margin-top:22px">
+    <div class="closing">We can&rsquo;t wait to share<br>this special place with you.</div>
+    <div class="gorsvp"><button type="button" class="confirm" id="goRsvp">RSVP here</button></div>
+  </div>
+</div>
+<script>
+document.getElementById('goRsvp').addEventListener('click', function(){
+  location.href = 'rsvp.html' + location.search;
+});
+</script>
+</body>
+</html>

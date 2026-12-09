@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ella &amp; Jon &mdash; You&rsquo;re Invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FDF4EB;--burgundy:#96041B;--pill-pink:#FAB9CF;--pill-yellow:#FBD46F;--ink:#2a2a24;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.45;}
+.page{max-width:520px;margin:24px auto;padding:0 18px 40px;text-align:center;}
+.card{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 6px 30px rgba(150,4,27,.18);}
+.below{position:relative;margin-top:26px;padding:0 10px;}
+.smallcaps{font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--burgundy);font-size:14px;}
+.who{font-family:'Oleo Script',cursive;color:var(--burgundy);font-size:46px;line-height:1.15;margin:4px 0 0;}
+.flourish{display:block;width:260px;max-width:65%;margin:0 auto 6px}
+.cta{display:inline-block;margin-top:20px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:16px;color:var(--burgundy);background:var(--pill-yellow);border:none;border-radius:999px;padding:15px 36px;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 rgba(150,4,27,.25);}
+.cta:active{transform:translateY(1px);box-shadow:none;}
+.fle{position:absolute;z-index:0;pointer-events:none;opacity:.95}
+.fle-r{right:-30px;bottom:-46px;width:170px}
+.fle-l{left:-30px;bottom:-46px;width:110px}
+.below .in{position:relative;z-index:1}
+@media (max-width:560px){.who{font-size:38px}.fle-r{width:130px;right:-14px}.fle-l{width:90px;left:-14px}}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <img class="card" src="invite-card.jpg" alt="You&rsquo;re invited to the wedding of Ella and Jon, Sunday 3 October 2027, ceremony 12:30 PM, Grattai Creek Road, Grattai NSW 2850">
+  <div class="below">
+    <img class="fle fle-r" src="flower-br.png" alt="">
+    <img class="fle fle-l" src="flower-bl.png" alt="">
+    <div class="in">
+      <img class="flourish" src="inv-heart.png" alt="">
+      <div id="forBlock" style="display:none">
+        <div class="smallcaps">This invitation is for</div>
+        <div class="who" id="whoName"></div>
+      </div>
+      <a class="cta" id="nextBtn" href="place.html">A little about our special place &rarr;</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var names = [params.get('name'), params.get('name2')].filter(function(n){ return n && n.trim(); });
+  if(names.length){
+    document.getElementById('whoName').textContent = names.join(' & ');
+    document.getElementById('forBlock').style.display = 'block';
+  }
+  document.getElementById('nextBtn').href = 'place.html' + location.search;
+})();
+</script>
+</body>
+</html>
