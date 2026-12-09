@@ -82,7 +82,7 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
 .inrow .ic{flex:0 0 34px;text-align:center}
 .inrow .ph{flex:0 0 148px;text-align:center}
 .inrow .v{align-self:stretch;width:1.5px;background:var(--burgundy);opacity:.5}
-.inrow .txt{flex:1;font-size:17.5px;line-height:1.35;text-align:left}
+.inrow .txt{flex:1;font-size:17.5px;line-height:1.35;text-align:left;padding-right:20px}
 .rsvp-by{margin:22px auto 0;text-align:center}
 .rsvp-by .pill{font-size:14px;padding:10px 28px;line-height:1.6;letter-spacing:.2em}
 .rsvp-by .big{font-size:18px}
@@ -394,6 +394,7 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
       }).join(' ');
     }
     document.getElementById('rsvp').style.display = 'none';
+    var _nl = document.querySelector('.nameline'); if(_nl){ _nl.style.display = 'none'; }
     document.getElementById('thanksTitle').textContent = firsts.some(Boolean) ? ('Thanks, ' + firsts.filter(Boolean).join(' & ') + '!') : 'Thanks!';
     document.getElementById('thanksMsg').innerHTML = msg;
     document.getElementById('thanks').style.display = 'block';
