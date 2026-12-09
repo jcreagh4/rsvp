@@ -289,126 +289,143 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
 (function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_XyQF9WfAlst9ecxr0Ua5k1gt3y2aNLY1BcmZMTPU6OyzLo2kN-38SgEDKd88wlCBfw/exec';
   var params = new URLSearchParams(location.search);
-  var names = [params.get('name'), params.get('name2')].filter(function(n){ return n && n.trim(); });
-  var people = names.length ? names : [null];
-  if(names.length){
-    document.getElementById('whoName').textContent = names.join(' & ');
-    document.getElementById('forBlock').style.display = 'block';
-    var who = document.getElementById('whoLine');
-    if(names.length > 1){
-      who.classList.add('multi');
-      names.forEach(function(n, i){
-        var wl = document.createElement('span');
-        wl.className = 'wl';
-        wl.textContent = (i ? '& ' : '') + n;
-        who.appendChild(wl);
-      });
-    } else {
-      who.textContent = names[0];
-    }
+  var token = params.get('g') || '';
+  var legacy = [params.get('name'), params.get('name2')].filter(function(n){ return n && n.trim(); });
+
+  function badLink(){
+    var r = document.getElementById('rsvp');
+    r.innerHTML = '<p style="text-align:center;max-width:300px;margin:20px auto">This invitation link isn&rsquo;t quite right. Please check the link in your invitation email, or contact Ella &amp; Jon.</p>';
+    var nl = document.querySelector('.nameline'); if(nl) nl.style.display = 'none';
   }
-  var attRows = document.getElementById('attRows');
-  people.forEach(function(n, i){
-    var row = document.createElement('div');
-    row.className = 'att-row';
-    row.innerHTML = (n ? '<span class="att-name"></span>' : '')
-      + '<div class="diet-row" data-group="attending_' + i + '">'
-      + '<label class="opt"><span class="box"></span><span class="lbl">Yes &ndash; I&rsquo;ll be there!</span></label>'
-      + '<label class="opt"><span class="box"></span><span class="lbl">No &ndash; I can&rsquo;t make it</span></label></div>';
-    if(n) row.querySelector('.att-name').textContent = n;
-    attRows.appendChild(row);
-  });
-  document.querySelectorAll('.opts, .diet-row').forEach(function(group){
-    var multi = group.dataset.multi === '1';
-    group.querySelectorAll('.opt').forEach(function(opt){
-      opt.addEventListener('click', function(){
-        if(multi){
-          var isNone = opt.textContent.trim() === 'None';
-          opt.classList.toggle('sel');
-          if(isNone && opt.classList.contains('sel')){
-            group.querySelectorAll('.opt').forEach(function(o){ if(o!==opt) o.classList.remove('sel'); });
-            document.querySelector('[data-other]').parentElement.classList.remove('sel');
-          } else if(opt.classList.contains('sel')){
-            group.querySelectorAll('.opt').forEach(function(o){ if(o.textContent.trim()==='None') o.classList.remove('sel'); });
-          }
-        } else {
-          group.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
-          opt.classList.add('sel');
-        }
-      });
-    });
-  });
-  var otherOpt = document.querySelector('[data-other]').parentElement;
-  otherOpt.addEventListener('click', function(){
-    otherOpt.classList.toggle('sel');
-    if(otherOpt.classList.contains('sel')){
-      document.querySelectorAll('.diet-row[data-multi] .opt').forEach(function(o){ if(o.textContent.trim()==='None') o.classList.remove('sel'); });
-      document.getElementById('dietOther').focus();
+
+  function start(fullNames, firstNames, canSend){
+    var people = fullNames.length ? fullNames : [null];
+    var firsts = fullNames.length ? firstNames : [];
+    if(fullNames.length){
+      document.getElementById('whoName').textContent = firsts.join(' & ');
+      document.getElementById('forBlock').style.display = 'block';
+      var who = document.getElementById('whoLine');
+      if(firsts.length > 1){
+        who.classList.add('multi');
+        firsts.forEach(function(n, i){
+          var wl = document.createElement('span');
+          wl.className = 'wl';
+          wl.textContent = (i ? '& ' : '') + n;
+          who.appendChild(wl);
+        });
+      } else {
+        who.textContent = firsts[0];
+      }
     }
-  });
-  function val(group){
-    var out = [];
-    document.querySelectorAll('[data-group="'+group+'"] .opt.sel .lbl').forEach(function(s){ out.push(s.textContent.trim()); });
-    return out;
-  }
-  document.getElementById('confirmBtn').addEventListener('click', function(){
-    var missing = [];
-    people.forEach(function(n, i){ if(!val('attending_' + i).length) missing.push('joining us' + (n ? ' (' + n + ')' : '')); });
-    if(!val('camping').length) missing.push('camping');
-    if(!val('fourwd').length) missing.push('4WD');
-    var diet = val('dietary');
-    var otherSel = otherOpt.classList.contains('sel');
-    if(!diet.length && !otherSel) missing.push('dietary requirements');
-    var note = document.getElementById('note');
-    if(missing.length){ note.textContent = 'Please answer: ' + missing.join(', ') + '.'; return; }
-    var attending = {};
-    people.forEach(function(n, i){ attending[n || 'guest'] = val('attending_' + i)[0]; });
-    var answers = {
-      guests: people.filter(Boolean),
-      attending: attending,
-      camping: val('camping')[0],
-      fourwd: val('fourwd')[0],
-      dietary: diet.concat(otherSel ? ['Other: ' + document.getElementById('dietOther').value.trim()] : []),
-      notes: document.getElementById('notes').value.trim()
-    };
-    if(ENDPOINT){
-      var flat = {'guests': people.filter(Boolean).join(' & ')};
-      people.forEach(function(n){ if(n) flat['attending_' + n] = attending[n]; });
-      flat.camping = answers.camping;
-      flat.fourwd = answers.fourwd;
-      flat.dietary = answers.dietary.join('; ');
-      flat.notes = answers.notes;
-      try { fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: new URLSearchParams(flat)}); } catch(e){}
-    }
-    var firsts = people.map(function(n){ return n ? n.split(' ')[0] : ''; });
-    var yeses = people.map(function(n){ return /^Yes/.test(attending[n || 'guest'] || ''); });
-    var allYes = yeses.every(Boolean), allNo = !yeses.some(Boolean);
-    var msg;
-    if(allYes){ msg = 'We can&rsquo;t wait to celebrate with you.'; }
-    else if(allNo){ msg = 'Thanks for letting us know &mdash; you&rsquo;ll be missed!'; }
-    else {
-      msg = people.map(function(n, i){
-        var f = firsts[i];
-        return yeses[i] ? (f ? f + ', w' : 'W') + 'e can&rsquo;t wait to celebrate with you.'
-                        : (f ? f + ', you&rsquo;ll be missed!' : 'You&rsquo;ll be missed!');
-      }).join(' ');
-    }
-    document.getElementById('rsvp').style.display = 'none';
-    var _nl = document.querySelector('.nameline'); if(_nl){ _nl.style.display = 'none'; }
-    document.getElementById('thanksTitle').textContent = firsts.some(Boolean) ? ('Thanks, ' + firsts.filter(Boolean).join(' & ') + '!') : 'Thanks!';
-    document.getElementById('thanksMsg').innerHTML = msg;
-    document.getElementById('thanks').style.display = 'block';
-    document.getElementById('thanks').scrollIntoView({behavior:'smooth',block:'center'});
-  });
-  if(params.get('demo')){
+    var attRows = document.getElementById('attRows');
     people.forEach(function(n, i){
-      var opts = document.querySelectorAll('[data-group="attending_' + i + '"] .opt');
-      opts[(params.get('demo') === 'mixed' && i > 0) ? 1 : 0].click();
+      var row = document.createElement('div');
+      row.className = 'att-row';
+      row.innerHTML = (n ? '<span class="att-name"></span>' : '')
+        + '<div class="diet-row" data-group="attending_' + i + '">'
+        + '<label class="opt"><span class="box"></span><span class="lbl">Yes &ndash; I&rsquo;ll be there!</span></label>'
+        + '<label class="opt"><span class="box"></span><span class="lbl">No &ndash; I can&rsquo;t make it</span></label></div>';
+      if(n) row.querySelector('.att-name').textContent = firsts[i] || n;
+      attRows.appendChild(row);
     });
-    document.querySelectorAll('[data-group="camping"] .opt')[0].click();
-    document.querySelectorAll('[data-group="fourwd"] .opt')[0].click();
-    document.querySelectorAll('[data-group="dietary"] .opt')[1].click();
-    document.getElementById('confirmBtn').click();
+    document.querySelectorAll('.opts, .diet-row').forEach(function(group){
+      var multi = group.dataset.multi === '1';
+      group.querySelectorAll('.opt').forEach(function(opt){
+        opt.addEventListener('click', function(){
+          if(multi){
+            var isNone = opt.textContent.trim() === 'None';
+            opt.classList.toggle('sel');
+            if(isNone && opt.classList.contains('sel')){
+              group.querySelectorAll('.opt').forEach(function(o){ if(o!==opt) o.classList.remove('sel'); });
+              document.querySelector('[data-other]').parentElement.classList.remove('sel');
+            } else if(opt.classList.contains('sel')){
+              group.querySelectorAll('.opt').forEach(function(o){ if(o.textContent.trim()==='None') o.classList.remove('sel'); });
+            }
+          } else {
+            group.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); });
+            opt.classList.add('sel');
+          }
+        });
+      });
+    });
+    var otherOpt = document.querySelector('[data-other]').parentElement;
+    otherOpt.addEventListener('click', function(){
+      otherOpt.classList.toggle('sel');
+      if(otherOpt.classList.contains('sel')){
+        document.querySelectorAll('.diet-row[data-multi] .opt').forEach(function(o){ if(o.textContent.trim()==='None') o.classList.remove('sel'); });
+        document.getElementById('dietOther').focus();
+      }
+    });
+    function val(group){
+      var out = [];
+      document.querySelectorAll('[data-group="'+group+'"] .opt.sel .lbl').forEach(function(s){ out.push(s.textContent.trim()); });
+      return out;
+    }
+    document.getElementById('confirmBtn').addEventListener('click', function(){
+      var missing = [];
+      people.forEach(function(n, i){ if(!val('attending_' + i).length) missing.push('joining us' + (n ? ' (' + (firsts[i]||n) + ')' : '')); });
+      if(!val('camping').length) missing.push('camping');
+      if(!val('fourwd').length) missing.push('4WD');
+      var diet = val('dietary');
+      var otherSel = otherOpt.classList.contains('sel');
+      if(!diet.length && !otherSel) missing.push('dietary requirements');
+      var note = document.getElementById('note');
+      if(missing.length){ note.textContent = 'Please answer: ' + missing.join(', ') + '.'; return; }
+      var attending = {};
+      people.forEach(function(n, i){ attending[n || 'guest'] = val('attending_' + i)[0]; });
+      if(canSend && ENDPOINT){
+        var flat = {'g': token, 'guests': people.filter(Boolean).join(' & ')};
+        people.forEach(function(n){ if(n) flat['attending_' + n] = attending[n]; });
+        flat.camping = val('camping')[0];
+        flat.fourwd = val('fourwd')[0];
+        flat.dietary = diet.concat(otherSel ? ['Other: ' + document.getElementById('dietOther').value.trim()] : []).join('; ');
+        flat.notes = document.getElementById('notes').value.trim();
+        try { fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: new URLSearchParams(flat)}); } catch(e){}
+      }
+      var yeses = people.map(function(n){ return /^Yes/.test(attending[n || 'guest'] || ''); });
+      var allYes = yeses.every(Boolean), allNo = !yeses.some(Boolean);
+      var msg;
+      if(!canSend){ msg = 'This is a preview &mdash; no response was sent.'; }
+      else if(allYes){ msg = 'We can&rsquo;t wait to celebrate with you.'; }
+      else if(allNo){ msg = 'Thanks for letting us know &mdash; you&rsquo;ll be missed!'; }
+      else {
+        msg = people.map(function(n, i){
+          var f = firsts[i] || '';
+          return yeses[i] ? (f ? f + ', w' : 'W') + 'e can&rsquo;t wait to celebrate with you.'
+                          : (f ? f + ', you&rsquo;ll be missed!' : 'You&rsquo;ll be missed!');
+        }).join(' ');
+      }
+      document.getElementById('rsvp').style.display = 'none';
+      var _nl = document.querySelector('.nameline'); if(_nl){ _nl.style.display = 'none'; }
+      document.getElementById('thanksTitle').textContent = canSend
+        ? (firsts.some(Boolean) ? ('Thanks, ' + firsts.filter(Boolean).join(' & ') + '!') : 'Thanks!')
+        : 'Preview';
+      document.getElementById('thanksMsg').innerHTML = msg;
+      document.getElementById('thanks').style.display = 'block';
+      document.getElementById('thanks').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    if(params.get('demo')){
+      people.forEach(function(n, i){
+        var opts = document.querySelectorAll('[data-group="attending_' + i + '"] .opt');
+        opts[(params.get('demo') === 'mixed' && i > 0) ? 1 : 0].click();
+      });
+      document.querySelectorAll('[data-group="camping"] .opt')[0].click();
+      document.querySelectorAll('[data-group="fourwd"] .opt')[0].click();
+      document.querySelectorAll('[data-group="dietary"] .opt')[1].click();
+      document.getElementById('confirmBtn').click();
+    }
+  }
+
+  if(token){
+    fetch(ENDPOINT + '?g=' + encodeURIComponent(token))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok){ start(d.full, d.names, true); }
+        else { badLink(); }
+      })
+      .catch(function(){ badLink(); });
+  } else {
+    start(legacy, legacy.map(function(n){ return n.split(' ')[0]; }), false);
   }
 })();
 </script>
