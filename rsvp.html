@@ -198,7 +198,7 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
 </div>
 <script>
 (function(){
-  var ENDPOINT = ''; // Apps Script /exec URL goes here once deployed
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_XyQF9WfAlst9ecxr0Ua5k1gt3y2aNLY1BcmZMTPU6OyzLo2kN-38SgEDKd88wlCBfw/exec';
   var params = new URLSearchParams(location.search);
   var names = [params.get('name'), params.get('name2')].filter(function(n){ return n && n.trim(); });
   var people = names.length ? names : [null];
