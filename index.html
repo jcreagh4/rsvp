@@ -292,6 +292,11 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
   var token = params.get('g') || '';
   var legacy = [params.get('name'), params.get('name2')].filter(function(n){ return n && n.trim(); });
 
+  function andList(arr){
+    if(arr.length <= 2) return arr.join(' & ');
+    return arr.slice(0, -1).join(', ') + ' & ' + arr[arr.length - 1];
+  }
+
   function badLink(){
     var r = document.getElementById('rsvp');
     r.innerHTML = '<p style="text-align:center;max-width:300px;margin:20px auto">This invitation link isn&rsquo;t quite right. Please check the link in your invitation email, or contact Ella &amp; Jon.</p>';
@@ -302,7 +307,7 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
     var people = fullNames.length ? fullNames : [null];
     var firsts = fullNames.length ? firstNames : [];
     if(fullNames.length){
-      document.getElementById('whoName').textContent = firsts.join(' & ');
+      document.getElementById('whoName').textContent = andList(firsts);
       document.getElementById('forBlock').style.display = 'block';
       var who = document.getElementById('whoLine');
       if(firsts.length > 1){
@@ -310,7 +315,7 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
         firsts.forEach(function(n, i){
           var wl = document.createElement('span');
           wl.className = 'wl';
-          wl.textContent = (i ? '& ' : '') + n;
+          wl.textContent = (i === 0 ? '' : (i === firsts.length - 1 ? '& ' : ', ')) + n;
           who.appendChild(wl);
         });
       } else {
@@ -398,7 +403,7 @@ textarea.notes{width:100%;border:none;outline:none;resize:none;background:transp
       document.getElementById('rsvp').style.display = 'none';
       var _nl = document.querySelector('.nameline'); if(_nl){ _nl.style.display = 'none'; }
       document.getElementById('thanksTitle').textContent = canSend
-        ? (firsts.some(Boolean) ? ('Thanks, ' + firsts.filter(Boolean).join(' & ') + '!') : 'Thanks!')
+        ? (firsts.some(Boolean) ? ('Thanks, ' + andList(firsts.filter(Boolean)) + '!') : 'Thanks!')
         : 'Preview';
       document.getElementById('thanksMsg').innerHTML = msg;
       document.getElementById('thanks').style.display = 'block';
